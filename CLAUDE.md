@@ -3,6 +3,14 @@
 > 이 파일은 Claude Code가 작업을 시작할 때마다 자동으로 읽는 안내서입니다.
 > 프로젝트 폴더 맨 위(pubspec.yaml 파일과 같은 위치)에 두세요.
 
+## 2026-12-01 공공데이터 강좌 자동 수집 (브랜치 `feat/seoul-activity-data`)
+
+- 서울 열린데이터광장 '교육 공공서비스예약'(198건 중 성인·어르신 59건)과 공공데이터포털 '전국평생학습강좌표준데이터'(전국 30,135건 중 서울·진행 중·성인 대상 226건)를 `welfare_programs`에 읽기 전용으로 추가. 공공데이터에 복지관 프로그램은 거의 없음(서울 어르신 대상 명시 강좌 6건) → 복지관 홈페이지 수집이 핵심 자산.
+- 수집: `python3 tool/collect_public_courses.py --output data/public_courses_YYYYMMDD.json` (키는 `~/.config/silverlife/seoul_api_key`, `datagokr_api_key` 또는 환경변수 `SEOUL_API_KEY`, `DATA_GO_KR_KEY`. 저장소·앱에 넣지 않음). SQL 만들기: `python3 tool/prepare_public_course_import.py --data ... --output supabase/import_public_courses_YYYYMMDD.sql`.
+- SQL은 `public_course_catalog.sql`(칸 추가: lat, lng, district, senior_focused) + 넣기/갱신. 두 출처는 전체 스냅샷이라 빠진 강좌는 지우지 않고 `closed`로만 표시. 복지관·50플러스 줄은 건드리지 않음. 강사 이름·이미지는 가져오지 않음.
+- 앱: 시설 이름으로 좌표를 못 찾으면 강좌 자체 좌표(lat/lng)를 사용(`welfareCatalogItem`). 검증: `tool/test_public_course_import.mjs`(PGlite), Flutter 테스트 265개, 정적 분석 통과. 한글 경로에서 `flutter analyze`가 분석 서버 오류로 멈추면 영문 경로 사본에서 실행.
+- 운영 반영: Supabase SQL Editor에서 `supabase/import_public_courses_20261201.sql` 실행 필요(사용자).
+
 ## 2026-10-31 구글 플레이 심사 대비 (최신)
 
 - 출시 빌드 스위치: `lib/core/release_flags.dart`. 출시 빌드에서 유료 구매(`ENABLE_PAID_ITEMS`로 켬), 운영 광고 단위 없는 광고 버튼, 준비 중 기능을 숨긴다. 테스트용 앱에서는 보인다.

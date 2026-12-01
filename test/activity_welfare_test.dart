@@ -100,6 +100,29 @@ void main() {
       expect(ambiguous['distance_km'], isNull);
     },
   );
+  test('open-data course uses its own coordinates only when no facility matches', () {
+    final pref = {'lat': 37.5, 'lng': 127.0, 'radius_km': 3, 'interests': ['배움·디지털']};
+    final course = {
+      'id': 9,
+      'facility_name': '동대문구보건소 보건교육실',
+      'source': 'seoul_yeyak',
+      'title': '스마트폰 활용 교실',
+      'lat': 37.5,
+      'lng': 127.0,
+    };
+    final own = welfareCatalogItem(course, const [], pref);
+    expect(own['lat'], 37.5);
+    expect(own['distance_km'], 0);
+    final matched = welfareCatalogItem(
+      {...course, 'facility_name': centers.first['name']},
+      centers,
+      pref,
+    );
+    expect(matched['lat'], centers.first['lat']);
+    final bad = welfareCatalogItem({...course, 'lat': 120.0}, const [], pref);
+    expect(bad['lat'], isNull);
+    expect(bad['distance_km'], isNull);
+  });
   test(
     'coordinate request failure preserves phone and visit program discovery',
     () async {

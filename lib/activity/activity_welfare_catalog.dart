@@ -69,7 +69,17 @@ Map<String, dynamic> welfareCatalogItem(
       )) {
     facility = matches.first;
   }
-  final lat = facility?['lat'] as num?, lng = facility?['lng'] as num?;
+  // A matched facility wins; otherwise use the course's own public coordinates
+  // (open-data courses held at 평생학습관·보건소 etc. are not in `facilities`).
+  final ownLat = raw['lat'] is num && (raw['lat'] as num).abs() <= 90
+      ? raw['lat'] as num
+      : null;
+  final ownLng = raw['lng'] is num && (raw['lng'] as num).abs() <= 180
+      ? raw['lng'] as num
+      : null;
+  final useOwn = facility == null && ownLat != null && ownLng != null;
+  final lat = useOwn ? ownLat : facility?['lat'] as num?;
+  final lng = useOwn ? ownLng : facility?['lng'] as num?;
   final originLat = pref?['lat'] as num?, originLng = pref?['lng'] as num?;
   final distance =
       lat != null && lng != null && originLat != null && originLng != null
