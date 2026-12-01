@@ -9,7 +9,7 @@
 - 수집: `python3 tool/collect_public_courses.py --output data/public_courses_YYYYMMDD.json` (키는 `~/.config/silverlife/seoul_api_key`, `datagokr_api_key` 또는 환경변수 `SEOUL_API_KEY`, `DATA_GO_KR_KEY`. 저장소·앱에 넣지 않음). SQL 만들기: `python3 tool/prepare_public_course_import.py --data ... --output supabase/import_public_courses_YYYYMMDD.sql`.
 - SQL은 `public_course_catalog.sql`(칸 추가: lat, lng, district, senior_focused) + 넣기/갱신. 두 출처는 전체 스냅샷이라 빠진 강좌는 지우지 않고 `closed`로만 표시. 복지관·50플러스 줄은 건드리지 않음. 강사 이름·이미지는 가져오지 않음.
 - 앱: 시설 이름으로 좌표를 못 찾으면 강좌 자체 좌표(lat/lng)를 사용(`welfareCatalogItem`). 검증: `tool/test_public_course_import.mjs`(PGlite), Flutter 테스트 265개, 정적 분석 통과. 한글 경로에서 `flutter analyze`가 분석 서버 오류로 멈추면 영문 경로 사본에서 실행.
-- 운영 반영: Supabase SQL Editor에서 `supabase/import_public_courses_20261201.sql` 실행 필요(사용자).
+- 운영 반영 완료(2026-12-01, Aside로 SQL Editor 실행): `import_public_courses_20261201.sql`(공공데이터 285개)과 `import_public_programs_20261201.sql`(50플러스 접수 중 강좌 69개, `collect_public_programs.py` 재수집). 10/30 50플러스 가져오기는 운영에 실행된 적 없었음. 운영 `welfare_programs` 열린 강좌 합계 441개(복지관 87 · 50플러스 69 · 서울 공공예약 59 · 평생학습 226).
 
 ## 2026-10-31 구글 플레이 심사 대비 (최신)
 

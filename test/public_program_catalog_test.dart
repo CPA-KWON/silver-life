@@ -201,4 +201,26 @@ void main() {
       expect(p.containsKey('reward'), false);
     }
   });
+
+  test('2026-12-01 snapshot keeps only open 50plus courses with real links', () {
+    final data = jsonDecode(
+      File('data/public_programs_20261201.json').readAsStringSync(),
+    ) as Map;
+    final rows = List<Map<String, dynamic>>.from(
+      (data['programs'] as List).map((p) => Map<String, dynamic>.from(p)),
+    );
+    expect(rows.length, 69);
+    expect(
+      rows.map((p) => '${p['source']}:${p['source_id']}').toSet().length,
+      rows.length,
+    );
+    for (final p in rows) {
+      expect(p['source_status'], 'open');
+      expect(p['source_url'], startsWith('https://www.50plus.or.kr/'));
+      expect(
+        '${p['registration_ends_on']}'.compareTo('2026-12-01'),
+        greaterThanOrEqualTo(0),
+      );
+    }
+  });
 }
