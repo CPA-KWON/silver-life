@@ -47,7 +47,7 @@ class SilverLifeApp extends StatelessWidget {
     return AnimatedBuilder(
       animation: AppPreferences.instance,
       builder: (context, _) => MaterialApp(
-        title: '실버라이프',
+        title: '백세동행',
         debugShowCheckedModeBanner: false,
         locale: const Locale('ko', 'KR'),
         supportedLocales: const [Locale('ko', 'KR')],
