@@ -249,7 +249,7 @@ class _AccessState extends State<InstitutionAccessPage> {
             for (final (i, title, body) in [
               (1, '기관·담당자 정보 입력', '기관명, 담당 업무, 연락처'),
               (2, '재직 확인 자료 첨부', '명함 또는 재직증명서 사진 · 선택'),
-              (3, '실버라이프 심사', '기관 대표번호와 담당자 정보를 확인해요.'),
+              (3, '백세동행 심사', '기관 대표번호와 담당자 정보를 확인해요.'),
             ])
               ListTile(
                 contentPadding: EdgeInsets.zero,

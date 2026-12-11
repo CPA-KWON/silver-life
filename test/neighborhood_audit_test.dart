@@ -24,7 +24,7 @@ class FakeAds extends AttendanceAds {
   Future<AttendanceAdOffer> offer({
     required int streak,
     required bool attended,
-  }) async => AttendanceAdOffer(points: 20, remaining: 2, enabled: attended);
+  }) async => AttendanceAdOffer(points: 10, remaining: 4, enabled: attended);
   @override
   Future<AttendanceAdResult> watch() async {
     calls++;

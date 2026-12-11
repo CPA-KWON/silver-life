@@ -40,13 +40,13 @@ class AttendanceAds {
   }) async {
     if (testing) {
       return AttendanceAdOffer(
-        points: 20,
-        remaining: attended ? 2 : 0,
+        points: 10,
+        remaining: attended ? 4 : 0,
         enabled: attended,
       );
     }
     if (unit.isEmpty || defaultTargetPlatform != TargetPlatform.android) {
-      return const AttendanceAdOffer(points: 20, remaining: 0);
+      return const AttendanceAdOffer(points: 10, remaining: 0);
     }
     final result = await client
         .rpc('attendance_ad_status')

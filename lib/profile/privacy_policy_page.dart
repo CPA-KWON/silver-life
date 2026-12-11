@@ -83,7 +83,7 @@ class PrivacyPolicyPage extends StatelessWidget {
                 Text('시행일: $_lastUpdated', style: textTheme.bodyMedium),
                 const SizedBox(height: 16),
                 Text(
-                  '실버라이프(이하 "앱")는 이용자의 개인정보를 소중히 여기며, 「개인정보 보호법」 '
+                  '백세동행(이하 "앱")는 이용자의 개인정보를 소중히 여기며, 「개인정보 보호법」 '
                   '등 관련 법령을 준수합니다. 본 방침은 앱이 어떤 개인정보를 수집하고 어떻게 '
                   '이용·보호하는지 안내합니다.',
                   style: bodyStyle,

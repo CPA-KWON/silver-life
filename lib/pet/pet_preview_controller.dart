@@ -416,9 +416,9 @@ class PetPreviewController extends ChangeNotifier {
         experience += xp;
         _log('${row['title']} 참여 확인', 'program', p: p, xp: xp);
       case 'ad_claim':
-        if (ads >= 2) throw StateError('오늘 광고 보상을 모두 받았어요.');
+        if (ads >= 4) throw StateError('오늘 광고 보상을 모두 받았어요.');
         ads++;
-        p = 20;
+        p = 10;
         points += p;
         _log('광고 보상을 받았어요', 'ad', p: p);
       default:

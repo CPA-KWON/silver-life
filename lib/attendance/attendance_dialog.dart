@@ -296,7 +296,7 @@ class _AttendanceDialogState extends State<AttendanceDialog> {
 
   Widget _adCard() {
     final remaining =
-        ((_offer?.remaining ?? 2) - (ads.testing ? _testViews : 0)).clamp(0, 2);
+        ((_offer?.remaining ?? 4) - (ads.testing ? _testViews : 0)).clamp(0, 4);
     final done = remaining == 0 && _offer?.enabled == true;
     final title = _adBusy
         ? '광고 준비 중'

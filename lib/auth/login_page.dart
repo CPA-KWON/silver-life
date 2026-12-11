@@ -98,7 +98,7 @@ class _LoginPageState extends State<LoginPage> {
                         ),
                         const SizedBox(height: 24),
                         Text(
-                          '실버라이프',
+                          '백세동행',
                           style: Theme.of(context).textTheme.headlineMedium
                               ?.copyWith(color: Colors.white),
                         ),
