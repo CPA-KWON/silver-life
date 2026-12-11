@@ -429,7 +429,7 @@ class _TodayState extends State<PetTodayPage> {
                                   Text('짧은 광고 보기', style: petText(19)),
                                   const SizedBox(height: 5),
                                   const PetPill(
-                                    '+ 2,000 P',
+                                    '+ 1,000 P',
                                     color: PetColors.yellow,
                                     ink: Color(0xFF946100),
                                   ),
@@ -437,11 +437,11 @@ class _TodayState extends State<PetTodayPage> {
                               ),
                             ),
                             TextButton(
-                              onPressed: adLoading || pet.ads >= 2 ? null : ad,
+                              onPressed: adLoading || pet.ads >= 4 ? null : ad,
                               child: Text(
                                 adLoading
                                     ? '준비 중'
-                                    : pet.ads >= 2
+                                    : pet.ads >= 4
                                     ? '내일 다시'
                                     : pet.pendingAd != null
                                     ? '보상 받기'
