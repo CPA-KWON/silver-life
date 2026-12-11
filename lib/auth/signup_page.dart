@@ -190,7 +190,7 @@ class _SignupPageState extends State<SignupPage> {
                   ),
                   const SizedBox(height: 12),
                   Text(
-                    '실버라이프',
+                    '백세동행',
                     textAlign: TextAlign.center,
                     style: Theme.of(context).textTheme.titleLarge
                         ?.copyWith(fontSize: 24, fontWeight: FontWeight.w600),
