@@ -274,9 +274,9 @@ class _ShopState extends State<PetShopPage> {
               style: petText(18),
             ),
             const SizedBox(height: 16),
-            if (PetAdsService.visible && pet.adsEnabled && pet.ads < 2)
+            if (PetAdsService.visible && pet.adsEnabled && pet.ads < 4)
               PetPrimary(
-                '광고 보고 2,000P 받기',
+                '광고 보고 1,000P 받기',
                 onTap: () {
                   Navigator.pop(c);
                   act(() async {
