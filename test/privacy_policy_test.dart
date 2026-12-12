@@ -34,6 +34,7 @@ void main() {
       '위치',
       'Supabase',
       '네이버',
+      '카카오',
       'Google',
     ]) {
       expect(text, contains(word));
